@@ -1,0 +1,30 @@
+# Demo configuration for https://books.toscrape.com/
+# That site is a sandbox built for practising web scraping.
+# Copy this file and change the selectors to describe another site you are allowed to scrape.
+
+start_url: "https://books.toscrape.com/catalogue/page-1.html"
+item_selector: "article.product_pod"   # one element per product card
+next_page_selector: "li.next > a"      # link to the next listing page (optional)
+max_pages: 3
+delay_seconds: 1.5                     # minimum pause between requests (>= 0.5)
+user_agent: "price-scraper/0.1 (+https://github.com/YOUR-USERNAME/marketplace-price-scraper)"
+
+fields:
+  title:
+    selector: "h3 > a"
+    attr: "title"
+  price:
+    selector: "p.price_color"
+    type: "price"                      # produces two columns: price and currency
+  rating:
+    selector: "p.star-rating"
+    attr: "class"
+    type: "rating_word"                # "star-rating Three" -> 3
+  in_stock:
+    selector: "p.availability"
+    type: "bool_contains"
+    contains: "in stock"
+  url:
+    selector: "h3 > a"
+    attr: "href"
+    type: "url"                        # made absolute automatically
